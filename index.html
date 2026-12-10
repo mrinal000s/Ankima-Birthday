@@ -241,13 +241,13 @@
         🚨 CLASSIFIED: 12:00 AM SURPRISE
       </div>
 
-      <!-- Ankima Photo 1 VIP Badge (Auto-detects ankima1.jpg / .jpeg / .png) -->
+      <!-- Ankima Photo 1 VIP Badge (Auto-detects ankima1.png / .jpg / .jpeg) -->
       <div class="relative w-32 h-32 mb-3 animate-float">
         <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-500 blur-md opacity-75"></div>
         <img
           id="photo-slot-1"
           data-photo-group="1"
-          src="ankima1.jpg"
+          src="ankima1.png"
           alt="Ankima"
           class="relative w-full h-full object-cover rounded-full border-4 border-amber-300 shadow-xl bg-[#241347]"
         />
@@ -282,7 +282,7 @@
       <div class="flex items-center gap-3 pb-3 border-b border-white/10">
         <img
           data-photo-group="1"
-          src="ankima1.jpg"
+          src="ankima1.png"
           alt="Ankima Badge"
           class="w-12 h-12 rounded-2xl object-cover border-2 border-amber-400 shrink-0 bg-[#241347]"
         />
@@ -430,13 +430,13 @@
         HAPPY 27TH BIRTHDAY ANKIMA! 🎂
       </h1>
 
-      <!-- Centerpiece Framed Portrait (Auto-detects ankima2.jpg / .jpeg / .png) -->
+      <!-- Centerpiece Framed Portrait (Auto-detects ankima2.jpeg / .jpg / .png) -->
       <div class="relative my-3.5">
         <div class="glow-frame rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-pink-500 to-cyan-400">
           <img
             id="photo-slot-2"
             data-photo-group="2"
-            src="ankima2.jpg"
+            src="ankima2.jpeg"
             alt="Birthday Girl Ankima"
             class="w-44 h-44 sm:w-48 sm:h-48 object-cover rounded-full block bg-[#241347]"
           />
@@ -449,15 +449,18 @@
         <span class="absolute -bottom-2 -right-4 bg-slate-900/90 border border-pink-400/60 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg">
           🐶 Lizzie's Mom
         </span>
+        <span class="absolute -top-2 -right-4 bg-slate-900/90 border border-purple-400/60 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg">
+          👑 Queen 27
+        </span>
         <span class="absolute -bottom-2 -left-4 bg-slate-900/90 border border-emerald-400/60 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg">
-          💼 Co-Founder
+          ✨ Co-Founder
         </span>
       </div>
 
       <!-- Heartfelt Birthday Blessing -->
       <div class="w-full bg-white/8 border border-white/15 rounded-2xl p-3.5 text-left space-y-2">
         <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
-          May 27 wash away all your stress and bring you <span class="text-amber-300 font-bold">endless happiness</span>, glowing winter skin (even without kitchen ghee 😉), unlimited Rasmalai, and your <span class="text-emerald-300 font-bold">dream Govt Job</span> this year!
+          May 27 wash away all your stress and bring you <span class="text-amber-300 font-bold">endless happiness</span>, glowing winter skin (even without kitchen ghee 😉), unlimited Rasmalai, business success, and your <span class="text-emerald-300 font-bold">dream Govt Job</span> this year!
         </p>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
           Thank you for 10 unforgettable years of trust, laughter, and late-night talks. Whether in Guwahati, Hyderabad, or on a long drive — you mean the world to me. ❤️
@@ -492,8 +495,8 @@
        ===================================================================== */
     function setupSmartPhotoFallback() {
       const candidatesMap = {
-        '1': ['ankima1.jpg', 'ankima1.jpeg', 'ankima1.png', 'Ankima1.jpg', 'ankima1.jpg.jpg', 'ankima.jpg'],
-        '2': ['ankima2.jpg', 'ankima2.jpeg', 'ankima2.png', 'Ankima2.jpg', 'ankima2.jpg.jpg', 'ankima.jpg']
+        '1': ['ankima1.png', 'ankima1.jpg', 'ankima1.jpeg', 'Ankima1.jpg', 'ankima.jpg'],
+        '2': ['ankima2.jpeg', 'ankima2.jpg', 'ankima2.png', 'Ankima2.jpg', 'ankima.jpg']
       };
 
       document.querySelectorAll('img[data-photo-group]').forEach((imgEl) => {
@@ -675,7 +678,7 @@
         ]
       },
       {
-        q: "3. Bigg Boss is on, phone is on DND, and she's vanished from everyone. How does she recharge?",
+        q: "3. Apart from watching Bigg Boss on DND mode, what does Ankima secretly love to do?",
         options: [
           { text: "🎉 Going to a loud, crowded party", correct: false, roast: "Wrong! Ankima hates crowds and would scold you right back just for suggesting this!" },
           { text: "☕ Daily coffee & sneaking Double Burst in my car", correct: true, roast: "100% CAUGHT! Vanishes for Bigg Boss, scolds back if scolded, and always sneaks a Double Burst smoke break while I'm driving! 🚗💨" },
@@ -749,7 +752,7 @@
     }
 
     /* =====================================================================
-       STAGE 2: 20-SECOND MOOD METER TAP MINI-GAME
+       STAGE 2: 20-SECOND MOOD METER TAP MINI-GAME (COMFORTABLE FALL PACE)
        ===================================================================== */
     let moodPercent = 0;
     let timeLeft = 20;
@@ -788,14 +791,13 @@
       spawnItem();
       spawnTimer = setInterval(() => {
         if (gameRunning) spawnItem();
-      }, 600);
+      }, 620);
 
       countdownTimer = setInterval(() => {
         if (!gameRunning) return;
         timeLeft--;
         document.getElementById('game-timer').textContent = `${timeLeft}s`;
         if (timeLeft <= 0) {
-          // Even if timer hits 0, cheer her on and let her win or retry effortlessly
           finishMiniGame(true);
         }
       }, 1000);
@@ -821,7 +823,8 @@
       arena.appendChild(el);
 
       let posY = -58;
-      const speed = 2.1 + Math.random() * 1.2;
+      /* Comfortable, slightly slower fall speed (~1.6 to 2.5 px/frame) */
+      const speed = 1.6 + Math.random() * 0.9;
 
       const fallInterval = setInterval(() => {
         if (!gameRunning) {
@@ -970,7 +973,7 @@
       const layer = document.getElementById('birthday-bg-layer');
       if (!layer) return;
 
-      const bgIcons = ['🎈', '🎂', '🎁', '✨', '🥳', '⭐', '☕', '🧁', '🎀', '🎊'];
+      const bgIcons = ['🎈', '🎂', '🎁', '✨', '🥳', '⭐', '☕', '🧁', '🎀', '🎊', '🎩'];
       const totalItems = 18;
 
       for (let i = 0; i < totalItems; i++) {
