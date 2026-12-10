@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 27th Birthday Ankima! 🎂</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0a1f;
+      --card-bg: rgba(28, 20, 54, 0.88);
+      --gold: #fbbf24;
+      --pink: #f472b6;
+      --mint: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #2b1754 0%, #120b26 55%, #090514 100%);
+      color: #f8fafc;
+      min-height: 100dvh;
+      margin: 0;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Ambient floating sparkles background */
+    .bg-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(251, 191, 36, 0.5), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 80px 120px, rgba(244, 114, 182, 0.5), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 160px 70px, rgba(255, 255, 255, 0.5), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 250px 190px, rgba(52, 211, 153, 0.4), rgba(0,0,0,0));
+      background-size: 300px 300px;
+      animation: driftStars 28s linear infinite;
+    }
+
+    @keyframes driftStars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-300px); }
+    }
+
+    /* Continuous subtle floating birthday items background (~16% opacity) */
+    #birthday-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-bday-item {
+      position: absolute;
+      bottom: -80px;
+      opacity: 0.16;
+      filter: blur(0.4px) drop-shadow(0 0 12px rgba(251, 191, 36, 0.35));
+      user-select: none;
+      will-change: transform;
+      animation: floatBirthdayItem linear infinite;
+    }
+
+    @keyframes floatBirthdayItem {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.95);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.16;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) rotate(12deg) scale(1.03);
+      }
+      88% {
+        opacity: 0.15;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-14px) rotate(-10deg) scale(0.98);
+        opacity: 0;
+      }
+    }
+
+    /* Glass card styling */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Tactile 3D game buttons */
+    .btn-game {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+    }
+    .btn-game:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    /* Smooth stage transition */
+    .stage-panel {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(251, 191, 36, 0.45), 0 0 44px rgba(244, 114, 182, 0.25); }
+      50% { box-shadow: 0 0 34px rgba(251, 191, 36, 0.8), 0 0 60px rgba(244, 114, 182, 0.45); }
+    }
+
+    .glow-frame {
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    /* Mini-game arena */
+    #game-arena {
+      position: relative;
+      width: 100%;
+      height: 265px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 10, 31, 0.72) 0%, rgba(43, 23, 84, 0.88) 100%);
+      border: 2px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 1.25rem;
+      touch-action: manipulation;
+    }
+
+    .falling-item {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease;
+      will-change: transform, top;
+    }
+    .falling-item:active {
+      transform: scale(1.25);
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Gradient shimmering birthday text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8, #fde047);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 250% center; }
+    }
+  </style>
+</head>
+<body class="px-3 py-3 sm:py-5">
+
+  <!-- Ambient Stars & Floating Birthday Background Layer -->
+  <div class="bg-stars"></div>
+  <div id="birthday-bg-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Mobile-First Container -->
+  <main class="relative z-10 w-full max-w-md mx-auto flex flex-col gap-3">
+
+    <!-- Top Compact Status & Sound Bar -->
+    <header class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 text-sm font-bold border border-amber-400/40">
+          27
+        </span>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold leading-none">11 Dec • Midnight Mission</p>
+          <p class="text-xs text-slate-300 font-medium mt-0.5">HYD ✈️ GHY • 10 Yrs (2016–2026)</p>
+        </div>
+      </div>
+
+      <!-- Progress Pills + Audio Toggle -->
+      <div class="flex items-center gap-2">
+        <div id="stage-dots" class="flex items-center gap-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 transition-all"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-white/20 transition-all"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-white/20 transition-all"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-white/20 transition-all"></span>
+        </div>
+        <button id="sound-toggle" aria-label="Toggle Sound" class="ml-1 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-base transition active:scale-90">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 0: INTRO / WELCOME SCREEN                           -->
+    <!-- ========================================================= -->
+    <section id="stage-0" class="stage-panel glass-card rounded-3xl p-5 text-center flex flex-col items-center">
+      <div class="inline-block px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs font-bold tracking-wide mb-3">
+        🚨 CLASSIFIED: 12:00 AM SURPRISE
+      </div>
+
+      <!-- Ankima Photo 1 VIP Badge (Auto-detects ankima1.jpg / .jpeg / .png) -->
+      <div class="relative w-32 h-32 mb-3 animate-float">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-500 blur-md opacity-75"></div>
+        <img
+          id="photo-slot-1"
+          data-photo-group="1"
+          src="ankima1.jpg"
+          alt="Ankima"
+          class="relative w-full h-full object-cover rounded-full border-4 border-amber-300 shadow-xl bg-[#241347]"
+        />
+        <span class="absolute -bottom-1 -right-1 bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-white">
+          VIP 👑
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+        Hey <span class="text-amber-300">Ankima!</span> 👀
+      </h1>
+      <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Before unlocking your <span class="text-pink-300 font-semibold">11th December</span> surprise, you must survive a 3-stage best-friend security check.
+      </p>
+
+      <div class="w-full bg-white/5 border border-white/10 rounded-2xl p-3 mt-3.5 text-left text-xs text-slate-300 space-y-1.5">
+        <div class="flex justify-between gap-2"><span class="text-slate-400">Suspect:</span> <span class="font-bold text-white text-right">Ankima (Turning 27!)</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-400">Warning:</span> <span class="font-bold text-rose-300 text-right">Looks innocent, scolds back instantly</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-400">Bond Level:</span> <span class="font-bold text-emerald-300 text-right">10 Years Strong (Dec 2016)</span></div>
+      </div>
+
+      <button onclick="startExperience()" class="btn-game w-full mt-4 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-pink-500 text-slate-950 font-extrabold text-base tracking-wide flex items-center justify-center gap-2">
+        <span>START MIDNIGHT GAME</span>
+        <span>🚀</span>
+      </button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: THE 10-YEAR FRIENDSHIP SECURITY CHECK (QUIZ)     -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="hidden stage-panel glass-card rounded-3xl p-4 sm:p-5 flex flex-col">
+      <div class="flex items-center gap-3 pb-3 border-b border-white/10">
+        <img
+          data-photo-group="1"
+          src="ankima1.jpg"
+          alt="Ankima Badge"
+          class="w-12 h-12 rounded-2xl object-cover border-2 border-amber-400 shrink-0 bg-[#241347]"
+        />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase">Stage 1 of 3</span>
+            <span id="q-counter" class="text-xs text-slate-400 font-semibold">Q1 / 3</span>
+          </div>
+          <h2 class="text-base font-bold text-white truncate mt-0.5">Friendship Security Check 🕵️‍♂️</h2>
+        </div>
+      </div>
+
+      <!-- Question Box -->
+      <div class="mt-3.5">
+        <p id="quiz-question" class="text-base sm:text-lg font-bold text-amber-100 leading-snug">
+          Loading question...
+        </p>
+
+        <div id="quiz-options" class="mt-3 flex flex-col gap-2.5">
+          <!-- Options injected via JS -->
+        </div>
+      </div>
+
+      <!-- Instant Roast Feedback Toast -->
+      <div id="roast-box" class="hidden mt-3.5 rounded-2xl p-3.5 bg-gradient-to-r from-pink-500/20 to-amber-500/20 border border-amber-300/40">
+        <p id="roast-title" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🔥 Roast Verdict</p>
+        <p id="roast-text" class="text-sm text-white font-medium mt-1 leading-snug"></p>
+        <button id="next-q-btn" onclick="nextQuizQuestion()" class="btn-game w-full mt-3 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm">
+          Next Question ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: CALM ANKIMA'S MOOD MINI-GAME (20-SEC CHALLENGE)  -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="hidden stage-panel glass-card rounded-3xl p-4 sm:p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-1.5">
+        <div>
+          <span class="px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-300 text-[10px] font-extrabold uppercase">Stage 2 of 3</span>
+          <h2 class="text-lg font-bold text-white mt-0.5">Calm Ankima's Mood! ⚡</h2>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-300 font-bold">
+            Mood: <span id="mood-percent" class="text-amber-300 font-extrabold text-sm">0%</span>
+            <span class="text-slate-500 mx-1">•</span>
+            ⏱️ <span id="game-timer" class="text-pink-300 font-extrabold text-sm">20s</span>
+          </div>
+          <div id="game-status-pill" class="text-[11px] text-emerald-300 font-bold">Tap favorites!</div>
+        </div>
+      </div>
+
+      <!-- Visual Mood Meter Bar -->
+      <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden mb-2 border border-white/10">
+        <div id="mood-bar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-pink-500 to-emerald-400 transition-all duration-200"></div>
+      </div>
+
+      <p class="text-xs text-slate-300 mb-2">
+        Tap <span class="text-amber-300 font-bold">☕ Coffee, 🥞 Dosa, 🍨 Rasmalai, 🥕 Halwa</span> or <span class="text-pink-300 font-bold">🐶 Lizzie (+35%)</span>! Avoid 🌩️ Crowds & 👠 Giant Heels!
+      </p>
+
+      <!-- Interactive Tap Arena -->
+      <div id="game-arena">
+        <div id="arena-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/75 backdrop-blur-xs z-20 p-4 text-center">
+          <span class="text-4xl mb-2">🐶☕🥞</span>
+          <p class="text-sm font-bold text-white">Fill Ankima's Mood Meter to 100%!</p>
+          <p class="text-xs text-slate-300 mt-1">You have 20 seconds — super easy & fun!</p>
+          <button onclick="startMiniGame()" class="btn-game mt-3 px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-extrabold text-sm">
+            TAP TO PLAY 🎮
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating feedback inside stage 2 -->
+      <p id="minigame-toast" class="text-center text-xs font-bold text-amber-300 h-4 mt-2"></p>
+
+      <button id="stage2-next-btn" onclick="goToStage(3)" class="hidden btn-game w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-extrabold text-sm">
+        Mood at 100%! Unlock Stage 3 ➡️
+      </button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: 10-YEAR HEART-TO-HEART & MANUAL GIFT INPUT       -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="hidden stage-panel glass-card rounded-3xl p-4 sm:p-5 flex flex-col">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-md bg-purple-500/25 text-purple-200 text-[10px] font-extrabold uppercase">Stage 3 of 3 • Heart-to-Heart</span>
+        <span class="text-xs text-amber-300 font-bold">2016 ➡️ 2026</span>
+      </div>
+
+      <h2 class="text-xl font-bold text-white mt-1.5">10 Years of Us 💛</h2>
+
+      <div class="mt-2.5 bg-white/5 border border-white/10 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
+        <p>
+          From meeting in <span class="text-amber-300 font-bold">Dec 2016</span> to daily midnight talks across <span class="text-pink-300 font-bold">Hyderabad & Guwahati</span> — we've seen breakups, stress, endless long drives, car food, and non-stop scolding.
+        </p>
+        <p>
+          You can cry in front of me, scold me, disappear into your own world, or ask me for anything. Never forget: <span class="text-emerald-300 font-bold">you always have me</span> in your corner — and soon as your business partner too!
+        </p>
+      </div>
+
+      <!-- Manual Gift Input Box (ONLY manual text box, no preset buttons) -->
+      <div class="mt-3.5 pt-3 border-t border-white/10">
+        <label for="manual-gift-input" class="block text-xs sm:text-sm font-extrabold text-amber-300 mb-2">
+          🎁 Quick Confession: Out of all the birthday gifts I got you, which one did you like BEST?
+        </label>
+
+        <div class="flex flex-col gap-2.5">
+          <input
+            id="manual-gift-input"
+            type="text"
+            maxlength="85"
+            placeholder="Type your exact favorite gift here..."
+            onkeydown="if(event.key==='Enter') submitManualGift()"
+            class="w-full px-3.5 py-3 rounded-xl bg-slate-950/75 border border-amber-400/40 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-400 select-text"
+          />
+          <button
+            type="button"
+            onclick="submitManualGift()"
+            class="btn-game w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 font-extrabold text-sm tracking-wide"
+          >
+            Lock My Answer &amp; Reveal Surprise →
+          </button>
+        </div>
+
+        <p id="manual-gift-error" class="hidden text-xs font-bold text-rose-300 mt-2">
+          🤭 Don't leave it blank! Type whichever gift you liked best!
+        </p>
+        <p id="gift-saved-msg" class="hidden text-xs font-bold text-emerald-300 mt-2 text-center"></p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: GRAND FINALE - HAPPY 27TH BIRTHDAY ANKIMA!       -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="hidden stage-panel glass-card rounded-3xl p-4 sm:p-5 text-center flex flex-col items-center relative overflow-hidden">
+
+      <!-- Top Celebratory Banner -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[11px] font-extrabold tracking-wider uppercase">
+        <span>✨ 11th December 2026 • Chapter 27 ✨</span>
+      </div>
+
+      <!-- BIG GLOWING HEADER -->
+      <h1 class="text-3xl sm:text-4xl font-extrabold shimmer-text leading-tight mt-2 tracking-tight">
+        HAPPY 27TH BIRTHDAY ANKIMA! 🎂
+      </h1>
+
+      <!-- Centerpiece Framed Portrait (Auto-detects ankima2.jpg / .jpeg / .png) -->
+      <div class="relative my-3.5">
+        <div class="glow-frame rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-pink-500 to-cyan-400">
+          <img
+            id="photo-slot-2"
+            data-photo-group="2"
+            src="ankima2.jpg"
+            alt="Birthday Girl Ankima"
+            class="w-44 h-44 sm:w-48 sm:h-48 object-cover rounded-full block bg-[#241347]"
+          />
+        </div>
+
+        <!-- Cute Floating Stickers around her picture -->
+        <span class="absolute -top-2 -left-4 bg-slate-900/90 border border-amber-400/60 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg animate-bounce">
+          ☕ Coffee Partner
+        </span>
+        <span class="absolute -bottom-2 -right-4 bg-slate-900/90 border border-pink-400/60 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg">
+          🐶 Lizzie's Mom
+        </span>
+        <span class="absolute -bottom-2 -left-4 bg-slate-900/90 border border-emerald-400/60 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg">
+          💼 Co-Founder
+        </span>
+      </div>
+
+      <!-- Heartfelt Birthday Blessing -->
+      <div class="w-full bg-white/8 border border-white/15 rounded-2xl p-3.5 text-left space-y-2">
+        <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+          May 27 wash away all your stress and bring you <span class="text-amber-300 font-bold">endless happiness</span>, glowing winter skin (even without kitchen ghee 😉), unlimited Rasmalai, and your <span class="text-emerald-300 font-bold">dream Govt Job</span> this year!
+        </p>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Thank you for 10 unforgettable years of trust, laughter, and late-night talks. Whether in Guwahati, Hyderabad, or on a long drive — you mean the world to me. ❤️
+        </p>
+
+        <!-- Screenshot-ready Official Verdict Receipt Card -->
+        <div class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
+          <span class="text-amber-200 font-bold shrink-0">🏆 Official Verdict:</span>
+          <span id="final-gift-badge" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 font-extrabold border border-amber-400/40 truncate max-w-[215px]">
+            Fav: Locked In!
+          </span>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Replay & Share/Screenshot -->
+      <div class="w-full grid grid-cols-2 gap-2.5 mt-3.5">
+        <button onclick="replayWholeGame()" class="btn-game py-3 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <span>🔄 Replay Game</span>
+        </button>
+        <button onclick="copyShareVerdict()" class="btn-game py-3 px-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <span id="share-btn-label">📸 Share Verdict</span>
+        </button>
+      </div>
+      <p id="share-toast" class="text-[11px] font-bold text-emerald-300 h-4 mt-1.5"></p>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       SMART MULTI-FORMAT PHOTO AUTO-DETECTOR (ankima1 & ankima2)
+       ===================================================================== */
+    function setupSmartPhotoFallback() {
+      const candidatesMap = {
+        '1': ['ankima1.jpg', 'ankima1.jpeg', 'ankima1.png', 'Ankima1.jpg', 'ankima1.jpg.jpg', 'ankima.jpg'],
+        '2': ['ankima2.jpg', 'ankima2.jpeg', 'ankima2.png', 'Ankima2.jpg', 'ankima2.jpg.jpg', 'ankima.jpg']
+      };
+
+      document.querySelectorAll('img[data-photo-group]').forEach((imgEl) => {
+        const group = imgEl.getAttribute('data-photo-group');
+        const list = candidatesMap[group] || ['ankima.jpg'];
+        let attemptIdx = 0;
+
+        imgEl.onerror = function () {
+          attemptIdx++;
+          if (attemptIdx < list.length) {
+            this.src = list[attemptIdx];
+          } else {
+            this.onerror = null;
+            this.src = 'https://placehold.co/400x400/2b1754/fbbf24?text=Ankima+27';
+          }
+        };
+      });
+    }
+
+    setupSmartPhotoFallback();
+
+    /* =====================================================================
+       WEB AUDIO API SYNTHESIZER (Pop, Buzzer, Win Chime & Birthday Melody)
+       ===================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      initAudio();
+      isMuted = !isMuted;
+      document.getElementById('sound-toggle').textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) playTone(587.33, 0.1, 'sine', 0.15);
+    });
+
+    function playTone(freq, duration = 0.15, type = 'sine', volume = 0.18, delay = 0) {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playPop() {
+      playTone(520, 0.08, 'triangle', 0.2);
+      playTone(780, 0.12, 'sine', 0.15, 0.05);
+    }
+
+    function playWinChime() {
+      playTone(440, 0.12, 'triangle', 0.18, 0);
+      playTone(554.37, 0.12, 'triangle', 0.18, 0.09);
+      playTone(659.25, 0.22, 'triangle', 0.2, 0.18);
+    }
+
+    function playBonus() {
+      playTone(587.33, 0.09, 'sine', 0.2, 0);
+      playTone(880, 0.18, 'sine', 0.22, 0.07);
+    }
+
+    function playBuzzer() {
+      playTone(190, 0.18, 'sawtooth', 0.15, 0);
+      playTone(140, 0.22, 'sawtooth', 0.15, 0.1);
+    }
+
+    function playBirthdaySong() {
+      if (isMuted) return;
+      initAudio();
+      const notes = [
+        { f: 261.63, d: 0.25, t: 0.0 },
+        { f: 261.63, d: 0.25, t: 0.3 },
+        { f: 293.66, d: 0.50, t: 0.6 },
+        { f: 261.63, d: 0.50, t: 1.15 },
+        { f: 349.23, d: 0.50, t: 1.7 },
+        { f: 329.63, d: 0.90, t: 2.25 },
+
+        { f: 261.63, d: 0.25, t: 3.3 },
+        { f: 261.63, d: 0.25, t: 3.6 },
+        { f: 293.66, d: 0.50, t: 3.9 },
+        { f: 261.63, d: 0.50, t: 4.45 },
+        { f: 392.00, d: 0.50, t: 5.0 },
+        { f: 349.23, d: 0.90, t: 5.55 },
+
+        { f: 261.63, d: 0.25, t: 6.6 },
+        { f: 261.63, d: 0.25, t: 6.9 },
+        { f: 523.25, d: 0.50, t: 7.2 },
+        { f: 440.00, d: 0.50, t: 7.75 },
+        { f: 349.23, d: 0.45, t: 8.3 },
+        { f: 329.63, d: 0.45, t: 8.8 },
+        { f: 293.66, d: 0.85, t: 9.3 },
+
+        { f: 466.16, d: 0.25, t: 10.3 },
+        { f: 466.16, d: 0.25, t: 10.6 },
+        { f: 440.00, d: 0.50, t: 10.9 },
+        { f: 349.23, d: 0.50, t: 11.45 },
+        { f: 392.00, d: 0.50, t: 12.0 },
+        { f: 349.23, d: 1.10, t: 12.55 }
+      ];
+
+      notes.forEach(n => {
+        playTone(n.f, n.d, 'triangle', 0.22, n.t);
+        playTone(n.f * 2, n.d * 0.8, 'sine', 0.06, n.t);
+      });
+    }
+
+    /* =====================================================================
+       NAVIGATION & STAGE MANAGEMENT
+       ===================================================================== */
+    let currentStage = 0;
+
+    function updateProgressDots(stageIdx) {
+      const dots = document.querySelectorAll('#stage-dots span');
+      dots.forEach((dot, idx) => {
+        if (idx <= stageIdx - 1 || (stageIdx === 0 && idx === 0)) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] transition-all';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-white/20 transition-all';
+        }
+      });
+    }
+
+    function goToStage(stageNum) {
+      playPop();
+      for (let i = 0; i <= 4; i++) {
+        const el = document.getElementById(`stage-${i}`);
+        if (el) el.classList.add('hidden');
+      }
+      const target = document.getElementById(`stage-${stageNum}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+      currentStage = stageNum;
+      updateProgressDots(stageNum);
+    }
+
+    function startExperience() {
+      initAudio();
+      playWinChime();
+      qIndex = 0;
+      goToStage(1);
+      renderQuizQuestion();
+    }
+
+    /* =====================================================================
+       STAGE 1: FRIENDSHIP SECURITY CHECK (3 DECENT ROAST QUESTIONS)
+       ===================================================================== */
+    const quizData = [
+      {
+        q: "1. Winter dry skin crisis hits Guwahati! What is Ankima's ultimate skincare secret?",
+        options: [
+          { text: "💧 ₹5,000 Luxury French Cream", correct: false, roast: "Nice try! Even luxury moisturizers give up in winter. We both know what's actually in your kitchen!" },
+          { text: "🧈 Pure Kitchen Ghee on her face", correct: true, roast: "BINGO! Glazed like a hot paratha, yet still acting super classy! Hey, at least it saves your winter skin! 😂" },
+          { text: "🥤 Drinking 4 liters of water", correct: false, roast: "You barely survive without daily coffee — nice try acting innocent!" }
+        ]
+      },
+      {
+        q: "2. Online shopping spree on H&M! Which section actually has heels or sandals that fit Ankima's tiny feet?",
+        options: [
+          { text: "👠 Women's 4-Inch Stilettos", correct: false, roast: "Impossible! Your feet would swim inside them like a boat!" },
+          { text: "🥾 Standard Adult Sneakers", correct: false, roast: "Still too big! Those tiny feet need special miniature sizing!" },
+          { text: "🧸 Kids Section (Age 8–10)", correct: true, roast: "EXPOSED! Turning 27 today and still browsing the Kids aisle for heels & sandals! 👟😂" }
+        ]
+      },
+      {
+        q: "3. Bigg Boss is on, phone is on DND, and she's vanished from everyone. How does she recharge?",
+        options: [
+          { text: "🎉 Going to a loud, crowded party", correct: false, roast: "Wrong! Ankima hates crowds and would scold you right back just for suggesting this!" },
+          { text: "☕ Daily coffee & sneaking Double Burst in my car", correct: true, roast: "100% CAUGHT! Vanishes for Bigg Boss, scolds back if scolded, and always sneaks a Double Burst smoke break while I'm driving! 🚗💨" },
+          { text: "📞 Answering 20 back-to-back calls", correct: false, roast: "Try calling when she's in DND mode and get ready for instant scolding!" }
+        ]
+      }
+    ];
+
+    let qIndex = 0;
+
+    function renderQuizQuestion() {
+      const item = quizData[qIndex];
+      document.getElementById('q-counter').textContent = `Q${qIndex + 1} / ${quizData.length}`;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('roast-box').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+
+      item.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-game w-full text-left px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-semibold text-white transition flex items-center justify-between';
+        btn.innerHTML = `<span>${opt.text}</span><span class="text-xs opacity-60">Tap</span>`;
+        btn.onclick = () => handleQuizAnswer(btn, opt);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(clickedBtn, opt) {
+      const roastBox = document.getElementById('roast-box');
+      const roastTitle = document.getElementById('roast-title');
+      const roastText = document.getElementById('roast-text');
+      const nextBtn = document.getElementById('next-q-btn');
+
+      if (opt.correct) {
+        playWinChime();
+        const allBtns = document.querySelectorAll('#quiz-options button');
+        allBtns.forEach(b => {
+          b.disabled = true;
+          b.classList.add('opacity-50');
+        });
+        clickedBtn.classList.remove('opacity-50', 'bg-white/10');
+        clickedBtn.classList.add('bg-emerald-500/30', 'border-emerald-400', 'text-emerald-100');
+
+        roastTitle.textContent = '✅ CAUGHT RED-HANDED!';
+        roastTitle.className = 'text-xs font-extrabold uppercase tracking-wider text-emerald-300';
+        roastText.textContent = opt.roast;
+        nextBtn.textContent = qIndex < quizData.length - 1 ? 'Next Roast Question ➡️' : 'Proceed to Stage 2 🎮';
+        nextBtn.classList.remove('hidden');
+        roastBox.classList.remove('hidden');
+      } else {
+        playBuzzer();
+        clickedBtn.classList.remove('bg-white/10');
+        clickedBtn.classList.add('bg-rose-500/25', 'border-rose-400/60');
+        roastTitle.textContent = '❌ NICE TRY, CLEVER GIRL!';
+        roastTitle.className = 'text-xs font-extrabold uppercase tracking-wider text-rose-300';
+        roastText.textContent = opt.roast;
+        nextBtn.classList.add('hidden');
+        roastBox.classList.remove('hidden');
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (qIndex < quizData.length - 1) {
+        qIndex++;
+        playPop();
+        renderQuizQuestion();
+      } else {
+        goToStage(2);
+      }
+    }
+
+    /* =====================================================================
+       STAGE 2: 20-SECOND MOOD METER TAP MINI-GAME
+       ===================================================================== */
+    let moodPercent = 0;
+    let timeLeft = 20;
+    let gameRunning = false;
+    let spawnTimer = null;
+    let countdownTimer = null;
+
+    const goodies = [
+      { emoji: '☕', label: 'Coffee', pts: 20, good: true, msg: 'Daily Coffee fix! +20%' },
+      { emoji: '🥞', label: 'Dosa', pts: 20, good: true, msg: 'Crispy Dosa love! +20%' },
+      { emoji: '🍨', label: 'Rasmalai', pts: 20, good: true, msg: 'Sweet Rasmalai! +20%' },
+      { emoji: '🥕', label: 'Halwa', pts: 20, good: true, msg: 'Gajar ka Halwa! +20%' },
+      { emoji: '🐶', label: 'Lizzie!', pts: 35, good: true, msg: 'LIZZIE BONUS! +35% 🐾' },
+      { emoji: '🌩️', label: 'Crowd', pts: -10, good: false, msg: 'Eww crowds! -10%' },
+      { emoji: '👠', label: 'Big Heel', pts: -10, good: false, msg: 'Too big for your feet! -10%' }
+    ];
+
+    function updateMoodUI() {
+      document.getElementById('mood-percent').textContent = `${moodPercent}%`;
+      document.getElementById('mood-bar').style.width = `${moodPercent}%`;
+    }
+
+    function startMiniGame() {
+      playPop();
+      moodPercent = 0;
+      timeLeft = 20;
+      gameRunning = true;
+      updateMoodUI();
+      document.getElementById('game-timer').textContent = `${timeLeft}s`;
+      document.getElementById('stage2-next-btn').classList.add('hidden');
+      document.getElementById('minigame-toast').textContent = 'Tap Coffee, Dosa, Sweets & Lizzie!';
+
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = '';
+
+      spawnItem();
+      spawnTimer = setInterval(() => {
+        if (gameRunning) spawnItem();
+      }, 600);
+
+      countdownTimer = setInterval(() => {
+        if (!gameRunning) return;
+        timeLeft--;
+        document.getElementById('game-timer').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          // Even if timer hits 0, cheer her on and let her win or retry effortlessly
+          finishMiniGame(true);
+        }
+      }, 1000);
+    }
+
+    function spawnItem() {
+      const arena = document.getElementById('game-arena');
+      if (!arena || !gameRunning) return;
+
+      const pool = [0, 1, 2, 3, 4, 4, 5, 6];
+      const item = goodies[pool[Math.floor(Math.random() * pool.length)]];
+
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'falling-item px-2 py-1 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 shadow-md';
+      el.innerHTML = `<span class="text-2xl sm:text-3xl leading-none">${item.emoji}</span><span class="text-[10px] font-bold text-white mt-0.5">${item.label}</span>`;
+
+      const maxLeft = Math.max(20, arena.clientWidth - 72);
+      const startX = Math.floor(Math.random() * maxLeft) + 8;
+      el.style.left = `${startX}px`;
+      el.style.top = '-58px';
+
+      arena.appendChild(el);
+
+      let posY = -58;
+      const speed = 2.1 + Math.random() * 1.2;
+
+      const fallInterval = setInterval(() => {
+        if (!gameRunning) {
+          clearInterval(fallInterval);
+          el.remove();
+          return;
+        }
+        posY += speed;
+        el.style.top = `${posY}px`;
+        if (posY > arena.clientHeight + 20) {
+          clearInterval(fallInterval);
+          el.remove();
+        }
+      }, 16);
+
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (!gameRunning) return;
+        clearInterval(fallInterval);
+        el.remove();
+
+        const toast = document.getElementById('minigame-toast');
+        if (item.good) {
+          playBonus();
+          moodPercent = Math.min(100, moodPercent + item.pts);
+          updateMoodUI();
+          toast.textContent = item.msg;
+          toast.className = 'text-center text-xs font-bold text-emerald-300 h-4 mt-2';
+
+          if (moodPercent >= 100) {
+            finishMiniGame(false);
+          }
+        } else {
+          playBuzzer();
+          moodPercent = Math.max(0, moodPercent + item.pts);
+          updateMoodUI();
+          toast.textContent = item.msg;
+          toast.className = 'text-center text-xs font-bold text-rose-300 h-4 mt-2';
+        }
+      });
+    }
+
+    function finishMiniGame(byTime) {
+      gameRunning = false;
+      clearInterval(spawnTimer);
+      clearInterval(countdownTimer);
+      moodPercent = 100;
+      updateMoodUI();
+      playWinChime();
+
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        <div class="absolute inset-0 flex flex-col items-center justify-center bg-emerald-950/85 p-4 text-center">
+          <span class="text-4xl mb-1.5">🥳🐶☕</span>
+          <p class="text-base font-extrabold text-emerald-300">
+            ${byTime ? "Time's Up — Mood Boosted to 100%!" : "100% Happy & Fed!"}
+          </p>
+          <p class="text-xs text-slate-200 mt-1 max-w-xs">
+            Good food, Lizzie cuddles, and coffee — undefeated combo (almost as good as your own cooking!).
+          </p>
+        </div>
+      `;
+      document.getElementById('game-status-pill').textContent = 'Completed! ✨';
+      document.getElementById('minigame-toast').textContent = '';
+      document.getElementById('stage2-next-btn').classList.remove('hidden');
+    }
+
+    /* =====================================================================
+       STAGE 3: MANUAL FAVORITE GIFT INPUT & STAGE 4 REVEAL
+       ===================================================================== */
+    let chosenGift = '';
+
+    function submitManualGift() {
+      const inputEl = document.getElementById('manual-gift-input');
+      const errEl = document.getElementById('manual-gift-error');
+      const savedEl = document.getElementById('gift-saved-msg');
+      const typedValue = inputEl.value.trim();
+
+      if (!typedValue) {
+        playBuzzer();
+        errEl.classList.remove('hidden');
+        savedEl.classList.add('hidden');
+        inputEl.focus();
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      playWinChime();
+      chosenGift = typedValue;
+      document.getElementById('final-gift-badge').textContent = `Fav: ${typedValue}`;
+      savedEl.textContent = `Locked in: "${typedValue}" 💛 Opening final surprise...`;
+      savedEl.classList.remove('hidden');
+
+      setTimeout(() => {
+        unlockFinale();
+      }, 450);
+    }
+
+    function unlockFinale() {
+      goToStage(4);
+      launchConfetti();
+      playBirthdaySong();
+    }
+
+    function replayWholeGame() {
+      playPop();
+      qIndex = 0;
+      document.getElementById('manual-gift-input').value = '';
+      document.getElementById('gift-saved-msg').classList.add('hidden');
+      document.getElementById('manual-gift-error').classList.add('hidden');
+      document.getElementById('stage2-next-btn').classList.add('hidden');
+      document.getElementById('game-status-pill').textContent = 'Tap favorites!';
+      document.getElementById('game-arena').innerHTML = `
+        <div id="arena-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/75 backdrop-blur-xs z-20 p-4 text-center">
+          <span class="text-4xl mb-2">🐶☕🥞</span>
+          <p class="text-sm font-bold text-white">Fill Ankima's Mood Meter to 100%!</p>
+          <p class="text-xs text-slate-300 mt-1">You have 20 seconds — super easy & fun!</p>
+          <button onclick="startMiniGame()" class="btn-game mt-3 px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-extrabold text-sm">
+            TAP TO PLAY 🎮
+          </button>
+        </div>
+      `;
+      goToStage(0);
+    }
+
+    function copyShareVerdict() {
+      playPop();
+      const summaryText = `🎂 Happy 27th Birthday Ankima! (11th Dec)\n🏆 Official Gift Verdict: "${chosenGift}"\n💛 10 Years of Friendship (2016–2026)`;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summaryText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('share-toast').textContent = '✅ Verdict copied! Take a screenshot or paste it in chat!';
+      } catch (e) {
+        document.getElementById('share-toast').textContent = '📸 Take a screenshot of this card and send it!';
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    /* =====================================================================
+       CONTINUOUS AMBIENT BIRTHDAY BACKGROUND GENERATOR (~16% OPACITY)
+       ===================================================================== */
+    function initAmbientBirthdayBackground() {
+      const layer = document.getElementById('birthday-bg-layer');
+      if (!layer) return;
+
+      const bgIcons = ['🎈', '🎂', '🎁', '✨', '🥳', '⭐', '☕', '🧁', '🎀', '🎊'];
+      const totalItems = 18;
+
+      for (let i = 0; i < totalItems; i++) {
+        const span = document.createElement('span');
+        span.className = 'bg-bday-item';
+        span.textContent = bgIcons[i % bgIcons.length];
+
+        const leftPercent = (i * (100 / totalItems)) + (Math.random() * 4 - 2);
+        const duration = 14 + Math.random() * 12;
+        const delay = -(Math.random() * duration);
+        const fontSize = 22 + Math.floor(Math.random() * 18);
+
+        span.style.left = `${Math.max(2, Math.min(94, leftPercent))}%`;
+        span.style.fontSize = `${fontSize}px`;
+        span.style.animationDuration = `${duration}s`;
+        span.style.animationDelay = `${delay}s`;
+
+        layer.appendChild(span);
+      }
+    }
+
+    initAmbientBirthdayBackground();
+
+    /* =====================================================================
+       CANVAS CELEBRATION CONFETTI & FIREWORKS
+       ===================================================================== */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#fbbf24', '#f472b6', '#34d399', '#38bdf8', '#a78bfa', '#ffffff'];
+      for (let i = 0; i < 140; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.85) * 15,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.28,
+          life: 145 + Math.random() * 60
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.rot += p.rotSpeed;
+        p.life--;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+
+        if (p.life <= 0) {
+          particles.splice(idx, 1);
+        }
+      });
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+      }
+    }
+  </script>
+</body>
+</html>
